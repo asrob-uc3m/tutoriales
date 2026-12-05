@@ -90,7 +90,7 @@ Configuración para `svn diff` de colores:
         ```
 
 - Windows
-    1. Descargar `SvnColor.bat` y [Out-ColorDiff.ps1](https://github.com/jgvictores/snippets/blob/master/ps1/Out-ColorDiff.ps1) ([perma](https://github.com/jgvictores/snippets/blob/a8c592ff2d83439ac2ade4aeea5180b5e74b0c96/ps1/Out-ColorDiff.ps1)) y poner en ubicación conocida en PATH, por ejemplo `c:\Windows\System32`.
+    1. Descargar [SvnColor.bat](https://github.com/jgvictores/snippets/blob/master/bat/SvnColor.bat) ([perma](https://github.com/jgvictores/snippets/blob/bc2e9bc0d11bf7f6cfd8f3e73ca55ce04ee735a2/bat/SvnColor.bat)) y [Out-ColorDiff.ps1](https://github.com/jgvictores/snippets/blob/master/ps1/Out-ColorDiff.ps1) ([perma](https://github.com/jgvictores/snippets/blob/bc2e9bc0d11bf7f6cfd8f3e73ca55ce04ee735a2/ps1/Out-ColorDiff.ps1)) y poner en ubicación conocida en PATH, por ejemplo `c:\Windows\System32`.
     2. Añadir las siguiente líneas al [fichero `config`](#fichero-config), similar al ejemplo de Linux:
         ```text
         diff-cmd = c:\Windows\System32\SvnColor.bat
