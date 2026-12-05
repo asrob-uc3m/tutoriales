@@ -90,6 +90,13 @@ Configuración para `svn diff` de colores:
         ```
 
 - Windows
+    1. Descargar `SvnColor.bat` y `Out-ColorDiff.ps1` y poner en ubicación conocida en PATH, por ejemplo `c:\Windows\System32`.
+    2. Añadir las siguiente líneas al [fichero `config`](#fichero-config), similar al ejemplo de Linux:
+        ```text
+        diff-cmd = c:\Windows\System32\SvnColor.bat
+        ```
+
+- (OLD) Windows
     1. Descargar `colordiff` desde <https://www.colordiff.org/> y descomprimir en ubicación conocida, por ejemplo `D:\src\colordiff`.
     2. Añadir las siguiente líneas al [fichero `config`](#fichero-config), similar al ejemplo de Linux:
         ```text
