@@ -1,15 +1,23 @@
 ## cd + ls, by @jgvictores
-function cs () { cd ${1:+"$1"}; ls; }
+cs() {
+    cd -- ${1:+"$1"} && ls
+}
 
 ## transfer path: guarda el path actual en un fichero oculto, by @jgvictores
-function tp () { pwd > ~/.sp; }
+tp() {
+    printf '%s\n' "$PWD" > "$HOME/.sp${1:+_$1}"
+}
 
 ## go to transfer path: va a donde apunta el path anteriormente guardado, by @jgvictores
-function gtp () { cs `cat ~/.sp`; }
+gtp() {
+    local file="$HOME/.sp${1:+_$1}"
+    [[ -f "$file" ]] || { echo "No saved path in $file" >&2; return 1; }
+    cs "$(<"$file")"
+}
 
 ## dupe tp/gtp because yolo, by @jgvictores
-function tp2 () { pwd > ~/.sp2; }
-function gtp2 () { cs `cat ~/.sp2`; }
+tp2()  { tp 2; }
+gtp2() { gtp 2; }
 
 ## swap. thanks https://stackoverflow.com
 function swap () { mv $1 $1._tmp && mv $2 $1 && mv $1._tmp $2; }
