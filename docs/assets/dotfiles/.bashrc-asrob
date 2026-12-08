@@ -44,7 +44,12 @@ ccat2() {
 ### 3. GNU source-highlight (no -i so pipes and multiple files work; --failsafe avoids unknown-type errors)
 ccat3() {
     command -v source-highlight &>/dev/null || { echo "ccat3: 'source-highlight' not found. Fix: sudo apt install source-highlight" >&2; return 127; }
-    source-highlight -fesc --failsafe -o STDOUT "$@"
+    if [ $# -eq 0 ]; then
+        source-highlight -fesc --failsafe
+    else
+        local f
+        for f in "$@"; do source-highlight -fesc --failsafe -i "$f"; done
+    fi
 }
 
 ### 4. bat / batcat (modern Rust highlighter; checks both Ubuntu's 'batcat' and standard 'bat')
