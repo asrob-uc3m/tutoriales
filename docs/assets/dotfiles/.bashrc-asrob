@@ -42,18 +42,17 @@ function gw () {
 }
 
 ### abrir explorador nautilus aquí, by @jgvictores
-function n () {
-    nautilus . & disown
-}
+n() { (command nautilus "${@:-.}" &>/dev/null &); }
+
 ### abrir code aquí, by @jgvictores; quitar línea alias "--ozone-platform=x11" cuando arreglen microsoft/vscode#352195 / Chromium CL 8874406
-alias code='code --ozone-platform=x11'
-c() {
-    if [ $# -eq 0 ]; then
-        command code --ozone-platform=x11 . >/dev/null 2>&1 & disown
-    else
-        command code --ozone-platform=x11 "$@" >/dev/null 2>&1 & disown
-    fi
+code() {
+    command code --ozone-platform=x11 "$@"
 }
+
+c() {
+    (code "${@:-.}" &>/dev/null &)
+}
+
 ### shorter history command, by @jgvictores
 h() {
     history "$@"
