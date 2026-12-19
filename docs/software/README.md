@@ -1,5 +1,6 @@
 # Software
 
+* [Arranque dual](software/arranque-dual.md)
 * [Control de versiones](version-control/README.md)
     * [Git](version-control/git.md)
     * [Subversion (SVN)](version-control/subversion.md)

@@ -40,7 +40,7 @@ theme:
 extra:
   social:
     - icon: material/web
-      link: http://asrob.uc3m.es/
+      link: https://asrob.uc3m.es/
     - icon: fontawesome/brands/github
       link: https://github.com/asrob-uc3m
     - icon: fontawesome/brands/instagram
@@ -63,6 +63,7 @@ nav:
   - FreeCAD: mechanics/freecad.md
 - Software:
   - software/README.md
+  - Arranque dual: software/arranque-dual.md
   - Control de versiones:
     - software/version-control/README.md
     - Git: software/version-control/git.md
